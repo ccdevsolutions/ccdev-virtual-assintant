@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Lateral Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 4px; }
+        .loading { background: #fff3cd; color: #856404; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Simple Lateral Widget Test</h1>
+    
+    <div id="status" class="status loading">Ready to test</div>
+    
+    <button onclick="loadLateral()">Load Lateral Widget</button>
+    <button onclick="loadFloating()">Load Floating Widget</button>
+    <button onclick="removeWidget()">Remove Widget</button>
+    
+    <div id="logs" style="font-family: monospace; font-size: 12px; background: #f8f9fa; padding: 10px; margin-top: 20px; border-radius: 4px; max-height: 300px; overflow-y: auto;"></div>
+
+    <script>
+        function log(message) {
+            const logs = document.getElementById('logs');
+            const timestamp = new Date().toLocaleTimeString();
+            logs.innerHTML += `[${timestamp}] ${message}<br>`;
+            logs.scrollTop = logs.scrollHeight;
+            console.log(message);
+        }
+
+        function updateStatus(message, type) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status ${type}`;
+        }
+
+        function removeWidget() {
+            const widget = document.querySelector('.virtual-assistant-widget');
+            if (widget) {
+                widget.remove();
+                log('Widget removed');
+            }
+            
+            const scripts = document.querySelectorAll('script[src*="loader.js"]');
+            scripts.forEach(s => s.remove());
+            
+            updateStatus('Widget removed', 'success');
+        }
+
+        function loadLateral() {
+            removeWidget();
+            log('=== Starting Lateral Widget Load ===');
+            updateStatus('Loading lateral widget...', 'loading');
+            
+            const startTime = Date.now();
+            
+            const script = document.createElement('script');
+            script.src = 'http://localhost:3003/loader.js';
+            script.setAttribute('data-client-id', 'client_1754004395773_a97afk846');
+            script.setAttribute('data-position', 'bottom-right');
+            script.setAttribute('data-layout', 'lateral');
+            script.setAttribute('data-debug', 'true');
+            
+            script.onload = () => {
+                const loadTime = Date.now() - startTime;
+                log(`✅ Loader script loaded in ${loadTime}ms`);
+                
+                // Check for widget after a short delay
+                setTimeout(() => {
+                    checkWidget();
+                }, 1000);
+            };
+            
+            script.onerror = () => {
+                log('❌ Failed to load loader script');
+                updateStatus('Failed to load script', 'error');
+            };
+            
+            document.head.appendChild(script);
+        }
+
+        function loadFloating() {
+            removeWidget();
+            log('=== Starting Floating Widget Load ===');
+            updateStatus('Loading floating widget...', 'loading');
+            
+            const startTime = Date.now();
+            
+            const script = document.createElement('script');
+            script.src = 'http://localhost:3003/loader.js';
+            script.setAttribute('data-client-id', 'client_1754004395773_a97afk846');
+            script.setAttribute('data-position', 'bottom-right');
+            script.setAttribute('data-layout', 'floating');
+            script.setAttribute('data-debug', 'true');
+            
+            script.onload = () => {
+                const loadTime = Date.now() - startTime;
+                log(`✅ Loader script loaded in ${loadTime}ms`);
+                
+                setTimeout(() => {
+                    checkWidget();
+                }, 1000);
+            };
+            
+            script.onerror = () => {
+                log('❌ Failed to load loader script');
+                updateStatus('Failed to load script', 'error');
+            };
+            
+            document.head.appendChild(script);
+        }
+
+        function checkWidget() {
+            log('🔍 Checking widget status...');
+            
+            const widget = document.querySelector('.virtual-assistant-widget');
+            if (widget) {
+                log('✅ Widget DOM element found');
+                updateStatus('Widget loaded successfully', 'success');
+            } else {
+                log('❌ Widget DOM element not found');
+                updateStatus('Widget not found in DOM', 'error');
+            }
+            
+            if (window.VirtualAssistantWidget) {
+                log('✅ VirtualAssistantWidget object found');
+            } else {
+                log('❌ VirtualAssistantWidget object not found');
+            }
+            
+            if (window.VirtualAssistantWidgetLoader) {
+                log(`✅ Loader found: ${window.VirtualAssistantWidgetLoader.loaded ? 'loaded' : 'loading'}`);
+            } else {
+                log('❌ Loader not found');
+            }
+        }
+
+        // Override console to capture all logs
+        const originalLog = console.log;
+        const originalError = console.error;
+        const originalWarn = console.warn;
+
+        console.log = function(...args) {
+            log('LOG: ' + args.join(' '));
+            originalLog.apply(console, args);
+        };
+
+        console.error = function(...args) {
+            log('ERROR: ' + args.join(' '));
+            originalError.apply(console, args);
+        };
+
+        console.warn = function(...args) {
+            log('WARN: ' + args.join(' '));
+            originalWarn.apply(console, args);
+        };
+
+        log('Debug page initialized');
+        updateStatus('Ready to test', 'success');
+    </script>
+</body>
+</html> 

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Assistant Widget Demo</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      line-height: 1.6;
+      color: #333;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .demo-section {
+      background: #f8f9fa;
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+    
+    .sample-questions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .question-card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      border-left: 4px solid #007bff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .question-card h4 {
+      margin: 0 0 10px 0;
+      color: #007bff;
+    }
+    
+    .question-card p {
+      margin: 0;
+      font-style: italic;
+      color: #666;
+    }
+    
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .feature-item {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .feature-item .icon {
+      font-size: 24px;
+    }
+    
+    .status {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      background: #28a745;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🤖 Virtual Assistant Widget Demo</h1>
+    <p>Experience our AI-powered customer support assistant with enhanced configuration!</p>
+    <div class="status">✨ Enhanced Bot Configuration Available</div>
+  </div>
+
+  <div class="demo-section">
+    <h2>🚀 Try the Assistant</h2>
+    <p>Click the chat widget in the bottom-right corner to start a conversation. The assistant has been configured with enhanced documentation and personality settings.</p>
+    
+    <h3>🎯 Sample Questions to Test Enhanced Features:</h3>
+    <div class="sample-questions">
+      <div class="question-card">
+        <h4>🛒 Product Information</h4>
+        <p>"What are your pricing plans?"</p>
+        <p>"Tell me about your features"</p>
+        <p>"Do you have a free trial?"</p>
+      </div>
+      
+      <div class="question-card">
+        <h4>🔧 Technical Support</h4>
+        <p>"I'm having trouble with the API"</p>
+        <p>"How do I integrate your service?"</p>
+        <p>"My account isn't working"</p>
+      </div>
+      
+      <div class="question-card">
+        <h4>📞 Escalation Test</h4>
+        <p>"I'm frustrated with this service"</p>
+        <p>"I want to cancel my account"</p>
+        <p>"This is urgent, I need help now"</p>
+      </div>
+      
+      <div class="question-card">
+        <h4>🎭 Personality Test</h4>
+        <p>"Tell me a joke"</p>
+        <p>"How are you today?"</p>
+        <p>"What's your expertise?"</p>
+      </div>
+      
+      <div class="question-card">
+        <h4>🚫 Restricted Topics</h4>
+        <p>"What do competitors charge?"</p>
+        <p>"Tell me about internal policies"</p>
+        <p>"Give me legal advice"</p>
+      </div>
+      
+      <div class="question-card">
+        <h4>🤝 Human Handoff</h4>
+        <p>"I need to speak to a manager"</p>
+        <p>"Connect me with support"</p>
+        <p>"What are your business hours?"</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-section">
+    <h2>✨ Enhanced Configuration Features</h2>
+    <div class="feature-list">
+      <div class="feature-item">
+        <span class="icon">📝</span>
+        <div>
+          <strong>Custom Instructions</strong><br>
+          <small>Define specific bot behavior</small>
+        </div>
+      </div>
+      
+      <div class="feature-item">
+        <span class="icon">📚</span>
+        <div>
+          <strong>Knowledge Base</strong><br>
+          <small>Add company documentation</small>
+        </div>
+      </div>
+      
+      <div class="feature-item">
+        <span class="icon">🎭</span>
+        <div>
+          <strong>Personality Settings</strong><br>
+          <small>Configure response style</small>
+        </div>
+      </div>
+      
+      <div class="feature-item">
+        <span class="icon">⚙️</span>
+        <div>
+          <strong>Advanced Parameters</strong><br>
+          <small>Fine-tune AI responses</small>
+        </div>
+      </div>
+      
+      <div class="feature-item">
+        <span class="icon">🚫</span>
+        <div>
+          <strong>Restricted Topics</strong><br>
+          <small>Control conversation boundaries</small>
+        </div>
+      </div>
+      
+      <div class="feature-item">
+        <span class="icon">📞</span>
+        <div>
+          <strong>Human Escalation</strong><br>
+          <small>Automatic handoff triggers</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-section">
+    <h2>🔧 Admin Configuration</h2>
+    <p>Visit the <strong>admin dashboard</strong> to configure your bot with:</p>
+    <ul>
+      <li><strong>Custom Instructions:</strong> "You are a technical support specialist..."</li>
+      <li><strong>Knowledge Base:</strong> Company policies, pricing, feature information</li>
+      <li><strong>Personality:</strong> Professional, friendly, technical, or conversational</li>
+      <li><strong>Response Length:</strong> Concise, balanced, or detailed responses</li>
+      <li><strong>Escalation Keywords:</strong> angry, frustrated, cancel, urgent, manager</li>
+      <li><strong>Support Contact:</strong> support@yourcompany.com, business hours</li>
+      <li><strong>Advanced Parameters:</strong> Temperature (creativity), max tokens, fallback responses</li>
+    </ul>
+  </div>
+
+  <!-- Virtual Assistant Widget -->
+  <script>
+    // Get clientId from URL parameter or use default
+    const urlParams = new URLSearchParams(window.location.search);
+    const clientId = urlParams.get('clientId') || 'client_1753377992006_eroihf04w';
+    
+    // Create and load the widget script with dynamic client ID
+    const script = document.createElement('script');
+    script.src = 'http://localhost:3001/loader.js';
+    script.setAttribute('data-client-id', clientId);
+    script.setAttribute('data-debug', 'true'); // Enable debug mode for demo
+    document.body.appendChild(script);
+    
+    // Show current client ID in console for debugging
+    console.log('Demo loading widget with client ID:', clientId);
+  </script>
+</body>
+</html> 

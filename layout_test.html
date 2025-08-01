@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Widget Layout Test</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+        
+        .layout-section {
+            margin: 40px 0;
+            padding: 30px;
+            border-radius: 12px;
+            border: 2px solid #e9ecef;
+        }
+        
+        .layout-title {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #495057;
+        }
+        
+        .layout-description {
+            color: #6c757d;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .code-example {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #495057;
+            margin: 15px 0;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .feature-card h4 {
+            color: #495057;
+            margin-bottom: 10px;
+        }
+        
+        .feature-card p {
+            color: #6c757d;
+            margin: 0;
+            font-size: 14px;
+        }
+        
+        .demo-buttons {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .demo-button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .demo-button.primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .demo-button.secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .demo-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-active {
+            background: #28a745;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Widget Layout Options</h1>
+        
+        <div class="features">
+            <div class="feature-card">
+                <h4>💬 Floating Layout</h4>
+                <p>Compact chat widget that appears as a floating button in the corner. Perfect for minimal intrusion.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h4>📱 Lateral Layout</h4>
+                <p>Full-height sidebar chat that slides in from the side. Provides maximum space for conversations.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h4>⚙️ Easy Configuration</h4>
+                <p>Switch between layouts with a simple data attribute. No code changes required.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h4>📱 Responsive Design</h4>
+                <p>Both layouts adapt perfectly to mobile devices and different screen sizes.</p>
+            </div>
+        </div>
+        
+        <div class="layout-section">
+            <div class="layout-title">
+                <span class="status-indicator status-active"></span>
+                Floating Layout (Default)
+            </div>
+            <div class="layout-description">
+                The traditional floating chat widget. Appears as a circular button in the bottom-right corner. 
+                When opened, it shows a compact chat window that doesn't interfere with your website content.
+            </div>
+            
+            <div class="code-example">
+&lt;script src="http://localhost:3003/loader.js" 
+        data-client-id="client_1754004395773_a97afk846" 
+        data-position="bottom-right"
+        data-layout="floating"&gt;&lt;/script&gt;
+            </div>
+            
+            <div class="demo-buttons">
+                <button class="demo-button primary" onclick="testFloating()">Test Floating Widget</button>
+                <button class="demo-button secondary" onclick="removeWidget()">Remove Widget</button>
+            </div>
+        </div>
+        
+        <div class="layout-section">
+            <div class="layout-title">
+                <span class="status-indicator status-active"></span>
+                Lateral Layout (New!)
+            </div>
+            <div class="layout-description">
+                A full-height sidebar chat that slides in from the right side. Provides maximum space for conversations 
+                and a more immersive chat experience. Perfect for support sites or applications where chat is a primary feature.
+            </div>
+            
+            <div class="code-example">
+&lt;script src="http://localhost:3003/loader.js" 
+        data-client-id="client_1754004395773_a97afk846" 
+        data-position="bottom-right"
+        data-layout="lateral"&gt;&lt;/script&gt;
+            </div>
+            
+            <div class="demo-buttons">
+                <button class="demo-button primary" onclick="testLateral()">Test Lateral Widget</button>
+                <button class="demo-button secondary" onclick="removeWidget()">Remove Widget</button>
+            </div>
+        </div>
+        
+        <div class="layout-section">
+            <div class="layout-title">📋 Configuration Options</div>
+            <div class="layout-description">
+                You can customize the widget with these data attributes:
+            </div>
+            
+            <div class="code-example">
+data-client-id="your-client-id"     // Required: Your bot client ID
+data-position="bottom-right"        // Optional: bottom-right, bottom-left
+data-layout="floating"              // Optional: floating, lateral
+data-debug="true"                   // Optional: Enable debug mode
+data-base-url="http://localhost:3001" // Optional: Custom API URL
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function removeWidget() {
+            // Remove any existing widget
+            const existingWidget = document.querySelector('.virtual-assistant-widget');
+            if (existingWidget) {
+                existingWidget.remove();
+            }
+            
+            // Remove any existing script tags
+            const existingScripts = document.querySelectorAll('script[src*="loader.js"]');
+            existingScripts.forEach(script => script.remove());
+            
+            console.log('Widget removed');
+        }
+        
+        function testFloating() {
+            removeWidget();
+            
+            // Add floating widget
+            const script = document.createElement('script');
+            script.src = 'http://localhost:3003/loader.js';
+            script.setAttribute('data-client-id', 'client_1754004395773_a97afk846');
+            script.setAttribute('data-position', 'bottom-right');
+            script.setAttribute('data-layout', 'floating');
+            script.setAttribute('data-debug', 'true');
+            
+            document.head.appendChild(script);
+            console.log('Floating widget loaded');
+        }
+        
+        function testLateral() {
+            removeWidget();
+            
+            // Add lateral widget
+            const script = document.createElement('script');
+            script.src = 'http://localhost:3003/loader.js';
+            script.setAttribute('data-client-id', 'client_1754004395773_a97afk846');
+            script.setAttribute('data-position', 'bottom-right');
+            script.setAttribute('data-layout', 'lateral');
+            script.setAttribute('data-debug', 'true');
+            
+            document.head.appendChild(script);
+            console.log('Lateral widget loaded');
+        }
+        
+        // Load floating widget by default
+        window.addEventListener('load', () => {
+            setTimeout(testFloating, 1000);
+        });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lateral Widget Debug</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .debug-info {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 4px;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .warning { background: #fff3cd; color: #856404; }
+        .info { background: #d1ecf1; color: #0c5460; }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            background: #007bff;
+            color: white;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 Lateral Widget Debug</h1>
+    
+    <div class="debug-info">
+        <h3>Debug Information</h3>
+        <div id="status">Checking...</div>
+        <div id="logs" style="font-family: monospace; font-size: 12px; background: #f8f9fa; padding: 10px; border-radius: 4px; max-height: 200px; overflow-y: auto; margin-top: 10px;"></div>
+    </div>
+
+    <div class="debug-info">
+        <h3>Test Controls</h3>
+        <button onclick="testLateral()">Test Lateral Widget</button>
+        <button onclick="testFloating()">Test Floating Widget</button>
+        <button onclick="removeWidget()">Remove Widget</button>
+        <button onclick="checkWidget()">Check Widget Status</button>
+    </div>
+
+    <script>
+        function log(message, type = 'info') {
+            const logs = document.getElementById('logs');
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('div');
+            logEntry.style.color = type === 'error' ? 'red' : type === 'success' ? 'green' : 'black';
+            logEntry.textContent = `[${timestamp}] ${message}`;
+            logs.appendChild(logEntry);
+            logs.scrollTop = logs.scrollHeight;
+            console.log(`[DEBUG] ${message}`);
+        }
+
+        function updateStatus(message, type) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status ${type}`;
+        }
+
+        function removeWidget() {
+            const existingWidget = document.querySelector('.virtual-assistant-widget');
+            if (existingWidget) {
+                existingWidget.remove();
+                log('Widget removed', 'success');
+            }
+            
+            const existingScripts = document.querySelectorAll('script[src*="loader.js"]');
+            existingScripts.forEach(script => script.remove());
+            
+            updateStatus('Widget removed', 'info');
+        }
+
+        function testLateral() {
+            removeWidget();
+            log('Loading lateral widget...', 'info');
+            
+            const script = document.createElement('script');
+            script.src = 'http://localhost:3003/loader.js';
+            script.setAttribute('data-client-id', 'client_1754004395773_a97afk846');
+            script.setAttribute('data-position', 'bottom-right');
+            script.setAttribute('data-layout', 'lateral');
+            script.setAttribute('data-debug', 'true');
+            
+            script.onload = () => log('Lateral widget script loaded', 'success');
+            script.onerror = () => log('Failed to load lateral widget script', 'error');
+            
+            document.head.appendChild(script);
+            updateStatus('Lateral widget loading...', 'warning');
+            
+            // Check for widget after a delay
+            setTimeout(checkWidget, 2000);
+        }
+
+        function testFloating() {
+            removeWidget();
+            log('Loading floating widget...', 'info');
+            
+            const script = document.createElement('script');
+            script.src = 'http://localhost:3003/loader.js';
+            script.setAttribute('data-client-id', 'client_1754004395773_a97afk846');
+            script.setAttribute('data-position', 'bottom-right');
+            script.setAttribute('data-layout', 'floating');
+            script.setAttribute('data-debug', 'true');
+            
+            script.onload = () => log('Floating widget script loaded', 'success');
+            script.onerror = () => log('Failed to load floating widget script', 'error');
+            
+            document.head.appendChild(script);
+            updateStatus('Floating widget loading...', 'warning');
+            
+            // Check for widget after a delay
+            setTimeout(checkWidget, 2000);
+        }
+
+        function checkWidget() {
+            const widget = document.querySelector('.virtual-assistant-widget');
+            const loader = window.VirtualAssistantWidgetLoader;
+            
+            if (widget) {
+                log('Widget DOM element found', 'success');
+                updateStatus('Widget loaded successfully', 'success');
+            } else {
+                log('Widget DOM element not found', 'error');
+                updateStatus('Widget DOM element not found', 'error');
+            }
+            
+            if (loader) {
+                log(`Loader found: ${loader.loaded ? 'loaded' : 'loading'}`, 'info');
+            } else {
+                log('Loader not found', 'error');
+            }
+            
+            if (window.VirtualAssistantWidget) {
+                log('VirtualAssistantWidget object found', 'success');
+            } else {
+                log('VirtualAssistantWidget object not found', 'error');
+            }
+        }
+
+        // Override console methods to capture logs
+        const originalLog = console.log;
+        const originalError = console.error;
+        const originalWarn = console.warn;
+
+        console.log = function(...args) {
+            log('LOG: ' + args.join(' '), 'info');
+            originalLog.apply(console, args);
+        };
+
+        console.error = function(...args) {
+            log('ERROR: ' + args.join(' '), 'error');
+            originalError.apply(console, args);
+        };
+
+        console.warn = function(...args) {
+            log('WARN: ' + args.join(' '), 'warning');
+            originalWarn.apply(console, args);
+        };
+
+        log('Debug page initialized', 'info');
+        updateStatus('Ready to test widgets', 'info');
+    </script>
+</body>
+</html> 

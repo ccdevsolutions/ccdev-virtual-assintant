@@ -1,0 +1,16 @@
+{
+  "name": "virtual-assistant-widget",
+  "version": "1.0.0",
+  "description": "AI-powered chat widget for websites",
+  "scripts": {
+    "build": "npm run build:widget && npm run build:loader && npm run build:landing",
+    "build:widget": "cd widget && npm run build",
+    "build:loader": "cd loader && npm run build",
+    "build:landing": "cd landing && npm run build",
+    "dev": "concurrently \"cd backend && npm run dev\" \"cd landing && npm run dev\"",
+    "install-all": "npm install && cd widget && npm install && cd ../loader && npm install && cd ../landing && npm install && cd ../backend && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.0.1"
+  }
+} 

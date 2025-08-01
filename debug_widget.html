@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Widget Debug Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .debug-info {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 4px;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .warning { background: #fff3cd; color: #856404; }
+        .info { background: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Widget Debug Test</h1>
+    
+    <div class="debug-info">
+        <h3>Debug Information</h3>
+        <div id="reactCheck" class="status info">Checking React...</div>
+        <div id="reactDomCheck" class="status info">Checking ReactDOM...</div>
+        <div id="loaderCheck" class="status info">Loading loader script...</div>
+        <div id="widgetCheck" class="status info">Checking widget component...</div>
+        <div id="initCheck" class="status info">Waiting for initialization...</div>
+    </div>
+
+    <div class="debug-info">
+        <h3>Console Logs</h3>
+        <div id="logs" style="font-family: monospace; font-size: 12px; background: #f8f9fa; padding: 10px; border-radius: 4px; max-height: 200px; overflow-y: auto;"></div>
+    </div>
+
+    <script>
+        // Debug logging
+        function debugLog(message, type = 'info') {
+            const logs = document.getElementById('logs');
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('div');
+            logEntry.style.color = type === 'error' ? 'red' : type === 'success' ? 'green' : 'black';
+            logEntry.textContent = `[${timestamp}] ${message}`;
+            logs.appendChild(logEntry);
+            logs.scrollTop = logs.scrollHeight;
+            console.log(`[DEBUG] ${message}`);
+        }
+
+        function updateStatus(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = `status ${type}`;
+            debugLog(`${elementId}: ${message}`, type);
+        }
+
+        // Check React
+        if (window.React) {
+            updateStatus('reactCheck', '✅ React already loaded', 'success');
+        } else {
+            updateStatus('reactCheck', '⏳ Loading React...', 'warning');
+        }
+
+        // Check ReactDOM
+        if (window.ReactDOM) {
+            updateStatus('reactDomCheck', '✅ ReactDOM already loaded', 'success');
+        } else {
+            updateStatus('reactDomCheck', '⏳ Loading ReactDOM...', 'warning');
+        }
+
+        // Override console methods to capture logs
+        const originalLog = console.log;
+        const originalError = console.error;
+        const originalWarn = console.warn;
+
+        console.log = function(...args) {
+            debugLog('LOG: ' + args.join(' '), 'info');
+            originalLog.apply(console, args);
+        };
+
+        console.error = function(...args) {
+            debugLog('ERROR: ' + args.join(' '), 'error');
+            originalError.apply(console, args);
+        };
+
+        console.warn = function(...args) {
+            debugLog('WARN: ' + args.join(' '), 'warning');
+            originalWarn.apply(console, args);
+        };
+
+        // Check widget loading progress
+        let checkCount = 0;
+        const maxChecks = 50; // 25 seconds max
+        
+        function checkWidgetStatus() {
+            checkCount++;
+            
+            if (window.VirtualAssistantWidgetLoader) {
+                if (window.VirtualAssistantWidgetLoader.loaded) {
+                    updateStatus('initCheck', '✅ Widget initialization complete!', 'success');
+                    return;
+                } else {
+                    updateStatus('initCheck', '⏳ Widget initializing...', 'warning');
+                }
+            }
+
+            if (window.VirtualAssistantWidget) {
+                if (window.VirtualAssistantWidget.init) {
+                    updateStatus('widgetCheck', '✅ Widget component loaded with init method', 'success');
+                    updateStatus('initCheck', '⏳ Attempting manual initialization...', 'warning');
+                    
+                    // Try manual initialization
+                    try {
+                        const result = window.VirtualAssistantWidget.init({
+                            clientId: 'client_1754004395773_a97afk846',
+                            baseUrl: 'http://localhost:3001',
+                            position: 'bottom-right',
+                            debug: true
+                        });
+                        updateStatus('initCheck', '✅ Manual initialization successful!', 'success');
+                        debugLog('Widget instance: ' + JSON.stringify(result), 'success');
+                    } catch (error) {
+                        updateStatus('initCheck', '❌ Manual initialization failed: ' + error.message, 'error');
+                    }
+                    return;
+                } else {
+                    updateStatus('widgetCheck', '⚠️ Widget component loaded but no init method', 'warning');
+                }
+            } else {
+                updateStatus('widgetCheck', '❌ Widget component not found on window object', 'error');
+            }
+
+            if (checkCount < maxChecks) {
+                setTimeout(checkWidgetStatus, 500);
+            } else {
+                updateStatus('initCheck', '❌ Timeout waiting for widget', 'error');
+                
+                // Debug info
+                debugLog('Available window objects: ' + Object.keys(window).filter(k => k.includes('Virtual') || k.includes('React')).join(', '), 'info');
+            }
+        }
+
+        // Start checking after loader loads
+        setTimeout(checkWidgetStatus, 1000);
+
+        debugLog('Debug test initialized', 'info');
+    </script>
+
+    <!-- Load the widget loader -->
+    <script src="http://localhost:3003/loader.js" data-client-id="client_1754004395773_a97afk846" data-position="bottom-right" data-debug="true"></script>
+    
+    <script>
+        updateStatus('loaderCheck', '✅ Loader script tag added', 'success');
+    </script>
+</body>
+</html>
